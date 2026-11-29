@@ -245,9 +245,9 @@ export default function About() {
               className="flex flex-wrap gap-3 pt-2"
             >
               {[
-                { label: "GitHub", href: "https://github.com/faheemop" },
-                { label: "LinkedIn", href: "https://linkedin.com/in/mohammed-faheem" },
-                { label: "Email", href: "mailto:faheem@example.com" },
+                { label: "GitHub", href: "https://github.com/faheem231" },
+                { label: "LinkedIn", href: "https://www.linkedin.com/in/mohammed-faheem-01473b370/" },
+                { label: "Email", href: "mailto:mdfaheem2608@gmail.com" },
               ].map((link) => (
                 <a
                   key={link.label}
