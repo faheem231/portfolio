@@ -1,7 +1,10 @@
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import HeroName from "@/components/HeroName";
-import { useEffect, useState } from "react";
+import CustomCursor from "@/components/CustomCursor";
+import FloatingCharacter from "@/components/FloatingCharacter";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import Lenis from "lenis";
 import WelcomeScreen from "@/components/WelcomeScreen";
 import AIEngineerSection from "@/components/AIEngineerSection";
 import Showcase from "./components/Showcase";
@@ -17,8 +20,28 @@ export default function App() {
   const [showWelcome, setShowWelcome] = useState(true);
   const [time, setTime] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
+  const lenisRef = useRef<Lenis | null>(null);
 
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.08,
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
 
+    let rafId: number;
+    function raf(time: number) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setShowWelcome(false), 5000);
@@ -28,8 +51,10 @@ export default function App() {
   useEffect(() => {
     if (showWelcome || mobileMenu) {
       document.body.style.overflow = "hidden";
+      lenisRef.current?.stop();
     } else {
       document.body.style.overflow = "auto";
+      lenisRef.current?.start();
     }
 
     return () => {
@@ -55,11 +80,14 @@ export default function App() {
 
 
   return (
-    <Routes>
-      <Route path="/" element={
-        <div className="min-h-screen bg-black text-white overflow-x-hidden relative">
-          <NeuralBackground />
-          <AnimatePresence>{showWelcome && <WelcomeScreen />}</AnimatePresence>
+    <>
+      <CustomCursor />
+      <Routes>
+        <Route path="/" element={
+          <div className="min-h-screen bg-black text-white overflow-x-hidden relative">
+            <NeuralBackground />
+            {!showWelcome && <FloatingCharacter />}
+            <AnimatePresence>{showWelcome && <WelcomeScreen />}</AnimatePresence>
 
           <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-5 backdrop-blur-xl bg-black/20 border-b border-white/10">
             <div className="flex items-center gap-3">
@@ -199,10 +227,10 @@ export default function App() {
 
           <section
             id="Home"
-            className="relative w-full h-screen min-h-[640px] overflow-hidden bg-black"
+            className="relative w-full min-h-[100dvh] flex flex-col overflow-hidden bg-black"
           >
 
-            <div className="relative z-10 w-full h-full flex flex-col justify-between px-6 md:px-12 pt-24 pb-24">
+            <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-5 sm:px-6 md:px-12 pt-24 pb-16 sm:pb-24">
               <div>
                 <p className="text-xs tracking-[0.3em] text-white/50 uppercase">Portfolio — 2026 — AI &amp; Machine Learning</p>
                 <HeroName />
@@ -309,6 +337,7 @@ export default function App() {
 
       <Route path="/about" element={<About />} />
     </Routes>
+    </>
 
   );
 }

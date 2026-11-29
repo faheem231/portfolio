@@ -177,8 +177,8 @@ function TechGrid() {
       {/* Dome sphere */}
       <div
         ref={containerRef}
-        className="relative w-full flex items-center justify-center select-none"
-        style={{ height: "460px", cursor: "grab" }}
+        className="relative w-full flex items-center justify-center select-none overflow-hidden h-[360px] sm:h-[420px] md:h-[460px]"
+        style={{ cursor: "grab" }}
         onMouseDown={onMouseDown}
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
@@ -186,7 +186,7 @@ function TechGrid() {
       >
         {/* Ambient glow & backdrop darkener */}
         <div
-          className="absolute inset-0 pointer-events-none rounded-full"
+          className="absolute inset-0 pointer-events-none"
           style={{
             background:
               "radial-gradient(ellipse at center, rgba(12,12,18,0.85) 0%, rgba(0,0,0,0.95) 75%)",
@@ -196,7 +196,7 @@ function TechGrid() {
         {/* Scene */}
         <div
           ref={sceneRef}
-          className="relative"
+          className="relative scale-[0.72] sm:scale-90 md:scale-100 origin-center"
           style={{ width: "420px", height: "420px" }}
         >
           {techStack.map((tech, i) => (
@@ -255,7 +255,7 @@ function TechGrid() {
 
         {/* Fade edge overlay */}
         <div
-          className="absolute inset-0 pointer-events-none rounded-full"
+          className="absolute inset-0 pointer-events-none"
           style={{ boxShadow: "inset 0 0 80px 40px rgba(0,0,0,0.7)" }}
         />
       </div>
@@ -330,7 +330,7 @@ export default function ShowcaseSection() {
         <div className="relative overflow-hidden mb-12">
           <h1
             className="text-center font-black tracking-tight leading-none drop-shadow-[0_0_25px_rgba(255,255,255,0.15)] text-white opacity-0 whitespace-nowrap animate-[headingReveal_1s_cubic-bezier(0.22,1,0.36,1)_0.15s_forwards]"
-            style={{ fontSize: "clamp(32px,6vw,80px)" }}
+            style={{ fontSize: "clamp(26px,6vw,80px)" }}
           >
             <span className="inline-block bg-gradient-to-b from-white via-white to-white/45 bg-clip-text text-transparent">
               {active === "projects" ? "Portfolio Showcase" : active === "certificates" ? "Certifications" : "Tech Stack"}

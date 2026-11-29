@@ -20,6 +20,11 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   * {
     border-color: var(--color-border);
   }
@@ -28,4 +33,9 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
 }

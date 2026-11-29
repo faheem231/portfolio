@@ -105,7 +105,7 @@ export default function HeroName() {
         style={{
           WebkitTextStroke: "1.5px rgba(255,255,255,0.22)",
           color: "rgba(255,255,255,0.04)",
-          fontSize: "clamp(4.5rem, 20vw, 12rem)",
+          fontSize: "clamp(2.85rem, 17vw, 12rem)",
           fontFamily: "'Archivo', sans-serif",
           fontWeight: 900,
           letterSpacing: "-0.02em",
@@ -121,7 +121,7 @@ export default function HeroName() {
       <h1
         className="relative flex items-baseline"
         style={{
-          fontSize: "clamp(4.5rem, 20vw, 12rem)",
+          fontSize: "clamp(2.85rem, 17vw, 12rem)",
           fontFamily: "'Archivo', sans-serif",
           fontWeight: 900,
           letterSpacing: "-0.02em",
